@@ -1,7 +1,7 @@
 
 from pathlib import Path
 from time import time
-from scipy.signal import convolve, fftconvolve, convolve2d
+from scipy.signal import fftconvolve
 import numpy as np
 
 cwd = Path(__file__).parent.resolve()

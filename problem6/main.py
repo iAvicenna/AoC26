@@ -3,7 +3,6 @@ from time import time
 
 import numpy as np
 from graph_tool.all import Graph, shortest_distance
-from scipy.linalg import orthogonal_procrustes
 from scipy.linalg import svd
 
 cwd = Path(__file__).parent.resolve()

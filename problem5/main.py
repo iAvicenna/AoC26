@@ -27,29 +27,6 @@ def parse_input(file_path):
   return [x.replace('[','').replace(']','') for x in data[0].split('] [')]
 
 
-def is_mult_div(x,y):
-  
-  return ('*' in x[0] and '/' in y[0]) or ('*' in y[0] and '/' in x[0])
-
-def order_and_simplify_instructions(instructions):
-  
-  ordered = []
-  i = 0
-  while i < len(instructions)-1:
-    
-    if instructions[i][0].isnumeric() and len(instructions[i])==1 and instructions[i+1] =='bksp':
-      i = i+1
-    else:
-      ordered.append(instructions[i])
-      
-    i += 1
-
-  if i == len(instructions)-1:
-    ordered.append(instructions[i])
-
-  return ';'.join(ordered)
-
-
 def apply(x, op):
   
   if op=='':
@@ -83,10 +60,7 @@ def apply_instr(x, insts):
   
   xnew = x
   for op in insts:
-    try:
-      xnew = apply(xnew, op)
-    except:
-      breakpoint()
+    xnew = apply(xnew, op)
     
   return int(float(xnew))
 

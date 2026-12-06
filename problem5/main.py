@@ -65,10 +65,9 @@ def apply_instr(x, insts):
   return int(float(xnew))
 
 @timing
-def solve_problem1(file_name, problem_no):
+def solve_problem(file_name, problem_no):
 
   instructions = parse_input(Path(cwd, file_name))
-  
   
   if problem_no == 1:
     reach = set([apply_instr(0, insts) for insts in product(instructions, repeat=3)])
@@ -106,8 +105,8 @@ def solve_problem1(file_name, problem_no):
 
 if __name__ == "__main__":
 
-  assert solve_problem1("test_input", 1) == 4268
-  assert solve_problem1("input1", 1) == 25836
+  assert solve_problem("test_input", 1) == 4268
+  assert solve_problem("input1", 1) == 25836
   
-  assert solve_problem1("test_input", 2) == 35332647
-  assert solve_problem1("input1", 2) == 38417765
+  assert solve_problem("test_input", 2) == 35332647
+  assert solve_problem("input1", 2) == 38417765

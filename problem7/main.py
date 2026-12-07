@@ -160,6 +160,8 @@ def solve_problem(file_name, problem_no):
     key = "X"
 
 
+  # first pass solves the easy ones
+  # such as A + B = C where atleast two are determined etc
   while True:
     if n%len(instructions)==0:
       prev_len = len(known)
@@ -170,9 +172,11 @@ def solve_problem(file_name, problem_no):
     
     n += 1
 
+  # if easy pass already solves the required (problem 1) return.
   if key in known:
     return known[f"{key}"][0], known[f"{key}"][1]
 
+  # if not then symbolic comp.
   eqx, eqy = [], []
   for ind0,inst in enumerate(instructions):
     parse_inst(inst, eqx, eqy, known)
